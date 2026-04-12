@@ -51,9 +51,14 @@ def check_power(
     unit: str,
     power: float = 0.80,
     alpha: float = 0.05,
-    control_label: Optional[str] = None,
+    control_label: str,
+    test_type: str = "two_sided",
     spark_max_rows: Optional[int] = None,
 ) -> PowerResult:
+
+    if test_type not in ("two_sided", "one_sided"):
+        raise ValueError("test_type must be 'two_sided' or 'one_sided'.")
+    alternative = "two-sided" if test_type == "two_sided" else "larger"
 
     d = _to_pandas_df(df, [unit, treatment, kpi], spark_max_rows)
     d[treatment] = d[treatment].astype(str)
@@ -62,8 +67,8 @@ def check_power(
     if len(groups) < 2:
         raise ValueError(f"Need at least 2 treatment groups, found {len(groups)}")
 
-    if control_label is None:
-        control_label = next((g for g in groups if "control" in g.lower()), groups[0])
+    if control_label not in groups:
+        raise ValueError(f"control_label '{control_label}' not found in treatment groups {groups}.")
 
     ctrl_vals = d.loc[d[treatment] == control_label, kpi].astype(float)
 
@@ -94,7 +99,7 @@ def check_power(
             effect_size=effect_size,
             alpha=alpha,
             power=power,
-            alternative="two-sided",
+            alternative=alternative,
         )
     else:
         baseline = ctrl_vals.mean()
@@ -120,7 +125,7 @@ def check_power(
             effect_size=effect_size,
             alpha=alpha,
             power=power,
-            alternative="two-sided",
+            alternative=alternative,
         )
 
     min_n = int(np.ceil(min_n))

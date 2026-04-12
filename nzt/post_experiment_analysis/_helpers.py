@@ -166,6 +166,7 @@ class ResultsSummary:
         kind: str = "interval",
         metric: str = "abs_lift",
         prac_sig: Optional[float] = None,
+        title: Optional[str] = None,
     ) -> go.Figure:
         plot_df = self.detail.sort_values(metric).copy()
 
@@ -176,7 +177,7 @@ class ResultsSummary:
             metric_label = "Relative lift (%)" if is_rel else "Absolute lift"
             fig = px.bar(
                 plot_df, x=metric, y="comparison", orientation="h",
-                title=f"{metric_label} by comparison",
+                title=title or f"{metric_label} by comparison",
             )
             fig.add_vline(x=0)
             if prac_sig is not None:
@@ -219,7 +220,7 @@ class ResultsSummary:
             fig.add_vline(x=-ps, line_dash="dash", line_color="black")
         metric_label = "Absolute lift" if not is_rel else "Relative lift (%)"
         fig.update_layout(
-            title=f"{metric_label} with {1 - self.alpha:.0%} CI",
+            title=title or f"{metric_label} with {1 - self.alpha:.0%} CI",
             xaxis_title=metric_label,
             yaxis_title="Comparison",
         )

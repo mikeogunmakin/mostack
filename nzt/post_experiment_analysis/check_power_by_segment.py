@@ -40,9 +40,10 @@ def check_power_by_segment(
     kpi: str,
     unit: str,
     segment: str,
+    control_label: str,
     power: float = 0.80,
     alpha: float = 0.05,
-    control_label: Optional[str] = None,
+    test_type: str = "two_sided",
     spark_max_rows: Optional[int] = None,
 ) -> SegmentedPowerResult:
 
@@ -62,6 +63,7 @@ def check_power_by_segment(
             unit=unit,
             power=power,
             alpha=alpha,
+            test_type=test_type,
             control_label=control_label,
         )
         segments[str(seg_value)] = result
