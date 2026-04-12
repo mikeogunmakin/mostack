@@ -19,19 +19,12 @@ class SegmentedPowerResult:
         return f"SegmentedPowerResult: {passed}/{total} segments sufficiently powered"
 
     def show(self) -> pd.DataFrame:
-        rows = []
+        dfs = []
         for seg_value, result in self.segments.items():
-            for grp, n in result.actual_samples.items():
-                rows.append({
-                    "Segment": seg_value,
-                    "Group": grp,
-                    "Actual Sample": f"{n:,}",
-                    "Min Required": f"{result.min_sample_per_group:,}",
-                    "Sufficient": "Yes" if n >= result.min_sample_per_group else "No",
-                    "Observed MDE": f"{result.observed_mde:.4f}",
-                    "Baseline": f"{result.baseline_rate:.4f}",
-                })
-        return pd.DataFrame(rows)
+            df = result.show()
+            df.insert(0, "Segment", seg_value)
+            dfs.append(df)
+        return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
 
 
 def check_power_by_segment(
