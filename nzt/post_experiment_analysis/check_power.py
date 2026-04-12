@@ -49,9 +49,9 @@ def check_power(
     treatment: str,
     kpi: str,
     unit: str,
+    control_label: str,
     power: float = 0.80,
     alpha: float = 0.05,
-    control_label: str,
     test_type: str = "two_sided",
     spark_max_rows: Optional[int] = None,
 ) -> PowerResult:
