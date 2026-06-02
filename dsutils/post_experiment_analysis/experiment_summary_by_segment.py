@@ -1,11 +1,11 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Dict, Optional
 
 import plotly.graph_objects as go
 
-from nzt.post_experiment_analysis._helpers import (
+from dsutils.post_experiment_analysis._helpers import (
     _to_pandas_df,
     _run_comparisons,
     _build_table_fig,
@@ -22,7 +22,7 @@ class SegmentedResultsSummary:
 
     def show(self, title: Optional[str] = None) -> None:
         for seg_value, result in self.segments.items():
-            seg_title = f"{title} — {seg_value}" if title else f"Segment: {seg_value}"
+            seg_title = f"{title} â€” {seg_value}" if title else f"Segment: {seg_value}"
             result.show(title=seg_title)
 
     def summary_plot(
@@ -33,7 +33,7 @@ class SegmentedResultsSummary:
     ) -> None:
         for seg, result in self.segments.items():
             fig = result.summary_plot(kind=kind, metric=metric, prac_sig=prac_sig)
-            fig.update_layout(title=dict(text=f"Segment: {seg} — {fig.layout.title.text}", x=0.01))
+            fig.update_layout(title=dict(text=f"Segment: {seg} â€” {fig.layout.title.text}", x=0.01))
             fig.show()
 
 
@@ -65,3 +65,4 @@ def experiment_summary_by_segment(
         )
 
     return SegmentedResultsSummary(segments=segments)
+

@@ -1,11 +1,11 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
-from nzt.post_experiment_analysis._helpers import _to_pandas_df
+from dsutils.post_experiment_analysis._helpers import _to_pandas_df
 
 
 @dataclass(frozen=True)
@@ -57,3 +57,4 @@ def check_spillover(
     spillover_df = pd.DataFrame(rows, columns=[unit] + all_treatments)
 
     return SpilloverResult(passed=False, spillover_df=spillover_df)
+

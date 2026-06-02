@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass
 from itertools import combinations
@@ -265,3 +265,4 @@ class ResultsSummary:
             yaxis=dict(title=y_label, range=[0, y_upper], linecolor="black", linewidth=1),
         )
         return fig
+

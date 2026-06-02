@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Dict, Optional
@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from statsmodels.stats.power import tt_ind_solve_power, zt_ind_solve_power
 
-from nzt.post_experiment_analysis._helpers import _to_pandas_df, _is_binary
+from dsutils.post_experiment_analysis._helpers import _to_pandas_df, _is_binary
 
 
 @dataclass(frozen=True)
@@ -66,7 +66,7 @@ class PowerResult:
             rows.append({
                 "Group": grp,
                 "Actual Sample": f"{n:,}",
-                "Min Sample Required": f"{min_req:,}" if min_req != float("inf") else "∞",
+                "Min Sample Required": f"{min_req:,}" if min_req != float("inf") else "âˆž",
                 "Detectable MDE": f"[{det_abs:.4f}, {det_rel:.2%}]" if np.isfinite(det_abs) else "N/A",
                 "Lift": f"[{req_abs:.4f}, {req_rel:.2%}]" if np.isfinite(req_rel) else f"[{req_abs:.4f}, N/A]",
                 "Sufficient": "Yes" if n >= min_req else "No",
@@ -172,3 +172,4 @@ def check_power(
         test_type=test_type,
         metric_std=metric_std,
     )
+

@@ -1,10 +1,10 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
-from nzt.funnel_analysis.funnel_analysis import FunnelResult, funnel_analysis
-from nzt.funnel_analysis._helpers import _to_pandas_df
+from dsutils.funnel_analysis.funnel_analysis import FunnelResult, funnel_analysis
+from dsutils.funnel_analysis._helpers import _to_pandas_df
 
 
 @dataclass(frozen=True)
@@ -16,12 +16,12 @@ class SegmentedFunnelResult:
 
     def show(self, title: Optional[str] = None) -> None:
         for seg_value, result in self.segments.items():
-            seg_title = f"{title} — {seg_value}" if title else f"Segment: {seg_value}"
+            seg_title = f"{title} â€” {seg_value}" if title else f"Segment: {seg_value}"
             result.show(title=seg_title)
 
     def summary_plot(self, kind: str = "funnel", title: Optional[str] = None) -> None:
         for seg_value, result in self.segments.items():
-            seg_title = f"{title} — {seg_value}" if title else f"Segment: {seg_value}"
+            seg_title = f"{title} â€” {seg_value}" if title else f"Segment: {seg_value}"
             fig = result.summary_plot(kind=kind)
             fig.update_layout(title=dict(text=seg_title, x=0.01))
             fig.show()
@@ -55,3 +55,4 @@ def funnel_analysis_by_segment(
         segments[str(seg_value)] = result
 
     return SegmentedFunnelResult(segments=segments)
+

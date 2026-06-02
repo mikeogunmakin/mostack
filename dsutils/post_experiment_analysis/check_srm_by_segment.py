@@ -1,12 +1,12 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
 import pandas as pd
 
-from nzt.post_experiment_analysis._helpers import _to_pandas_df
-from nzt.post_experiment_analysis.check_srm import check_srm, SRMResult
+from dsutils.post_experiment_analysis._helpers import _to_pandas_df
+from dsutils.post_experiment_analysis.check_srm import check_srm, SRMResult
 
 
 @dataclass(frozen=True)
@@ -62,3 +62,4 @@ def check_srm_by_segment(
         segments[str(seg_value)] = result
 
     return SegmentedSRMResult(segments=segments)
+

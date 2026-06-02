@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import List, Optional
@@ -8,7 +8,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
 
-from nzt.funnel_analysis._helpers import _to_pandas_df, _build_table_fig
+from dsutils.funnel_analysis._helpers import _to_pandas_df, _build_table_fig
 
 
 def _compute_funnel(
@@ -129,7 +129,7 @@ class FunnelResult:
         else:  # both
             bar_text = [f"{n:,} | {c:.1f}%" for n, c in zip(self.counts, conv_values)]
 
-        # filled bars — conversion portion
+        # filled bars â€” conversion portion
         filled = go.Bar(
             x=self.stages,
             y=conv_values,
@@ -140,7 +140,7 @@ class FunnelResult:
             name="Converted",
         )
 
-        # hatched bars — drop-off portion
+        # hatched bars â€” drop-off portion
         remainder = go.Bar(
             x=self.stages,
             y=remainder_values,
@@ -156,7 +156,7 @@ class FunnelResult:
 
         fig.update_layout(
             barmode="stack",
-            title=dict(text=title or f"Funnel — Overall Conversion: {overall_pct:.1f}%", x=0.01),
+            title=dict(text=title or f"Funnel â€” Overall Conversion: {overall_pct:.1f}%", x=0.01),
             xaxis_title="Stage",
             yaxis=dict(title="Conversion Rate (%)", range=[0, 110], ticksuffix="%"),
             plot_bgcolor="white",
@@ -203,3 +203,4 @@ def funnel_analysis(
         conversion=conversion,
         display_format=display_format,
     )
+

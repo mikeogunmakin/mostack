@@ -1,10 +1,10 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from typing import Optional
 
 import pandas as pd
 
-from nzt.post_experiment_analysis._helpers import (
+from dsutils.post_experiment_analysis._helpers import (
     _to_pandas_df,
     _run_comparisons,
     _build_table_fig,
@@ -31,3 +31,4 @@ def experiment_summary(
     table_fig = _build_table_fig(display_df, "Result Summary")
 
     return ResultsSummary(df=display_df, detail=detail_df, table_fig=table_fig, alpha=alpha)
+

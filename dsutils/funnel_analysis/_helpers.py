@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from typing import List, Optional
 
@@ -40,3 +40,4 @@ def _build_table_fig(display_df: pd.DataFrame, title: str, include_index: bool =
         height=height,
     )
     return fig
+

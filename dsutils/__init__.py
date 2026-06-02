@@ -1,4 +1,4 @@
-__version__ = "0.1.0"
+﻿__version__ = "0.1.0"
 
 
 def setup_jupyter() -> None:
@@ -9,3 +9,4 @@ def setup_jupyter() -> None:
         pio.renderers.default = "colab"
     except ImportError:
         pio.renderers.default = "notebook"
+

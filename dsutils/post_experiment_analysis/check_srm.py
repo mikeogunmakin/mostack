@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Dict, List, Optional
@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import chisquare
 
-from nzt.post_experiment_analysis._helpers import _to_pandas_df
+from dsutils.post_experiment_analysis._helpers import _to_pandas_df
 
 
 @dataclass(frozen=True)
@@ -111,3 +111,4 @@ def check_srm(
         expected_counts=exp_dict,
         srm_detected=p_value < alpha,
     )
+

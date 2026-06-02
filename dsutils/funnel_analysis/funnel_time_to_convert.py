@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Dict, List, Optional
@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-from nzt.funnel_analysis._helpers import _to_pandas_df, _build_table_fig
+from dsutils.funnel_analysis._helpers import _to_pandas_df, _build_table_fig
 
 
 # ---------------------------------------------------------------------
@@ -49,7 +49,7 @@ def _compute_ttc(
 
     if conversion in ("step", "both"):
         for i in range(len(stages) - 1):
-            label = f"{stages[i]} → {stages[i + 1]}"
+            label = f"{stages[i]} â†’ {stages[i + 1]}"
             ts_a = timestamps[stages[i]]
             ts_b = timestamps[stages[i + 1]]
             results[label] = _time_delta(d, ts_a, ts_b, time_unit, aggregation)
@@ -57,7 +57,7 @@ def _compute_ttc(
     if conversion in ("overall", "both"):
         ts_first = timestamps[stages[0]]
         for i in range(1, len(stages)):
-            label = f"{stages[0]} → {stages[i]}"
+            label = f"{stages[0]} â†’ {stages[i]}"
             ts_b = timestamps[stages[i]]
             results[label] = _time_delta(d, ts_first, ts_b, time_unit, aggregation)
 
@@ -164,19 +164,19 @@ def funnel_time_to_convert(
         display_df = pd.DataFrame(rows)
         display_df.columns = (
             ["Segment"] +
-            [f"{c} — {agg_label}" if c != "Segment" else c for c in display_df.columns[1:]]
+            [f"{c} â€” {agg_label}" if c != "Segment" else c for c in display_df.columns[1:]]
         )
     else:
         row = _compute_ttc(d, stages, timestamps, time_unit, aggregation, conversion)
         display_df = pd.DataFrame(
             [[f"{v:.2f}" if pd.notna(v) else "N/A" for v in row.values()]],
-            columns=[f"{k} — {agg_label}" for k in row.keys()],
+            columns=[f"{k} â€” {agg_label}" for k in row.keys()],
             index=[agg_label],
         )
 
     table_fig = _build_table_fig(
         display_df,
-        title=f"Time to Convert — {agg_label}",
+        title=f"Time to Convert â€” {agg_label}",
     )
 
     return TimeToConvertResult(
@@ -187,3 +187,4 @@ def funnel_time_to_convert(
         conversion=conversion,
         has_segment=segment is not None,
     )
+
