@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import chisquare
 
-from dsutils.post_experiment_analysis._helpers import _to_pandas_df
+from mostack.post_experiment_analysis._helpers import _to_pandas_df
 
 
 @dataclass(frozen=True)

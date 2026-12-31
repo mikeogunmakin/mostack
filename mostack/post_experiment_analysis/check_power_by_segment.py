@@ -5,8 +5,8 @@ from typing import Dict, Optional
 
 import pandas as pd
 
-from dsutils.post_experiment_analysis._helpers import _to_pandas_df
-from dsutils.post_experiment_analysis.check_power import check_power, PowerResult
+from mostack.post_experiment_analysis._helpers import _to_pandas_df
+from mostack.post_experiment_analysis.check_power import check_power, PowerResult
 
 
 @dataclass(frozen=True)

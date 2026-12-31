@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "dsutils"
+name = "mostack"
 version = "0.1.0"
 description = "Personal utility package to accelerate analytical workflows"
 readme = "README.md"

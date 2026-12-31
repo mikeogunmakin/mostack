@@ -4,7 +4,7 @@ from typing import Optional
 
 import pandas as pd
 
-from dsutils.post_experiment_analysis._helpers import (
+from mostack.post_experiment_analysis._helpers import (
     _to_pandas_df,
     _run_comparisons,
     _build_table_fig,

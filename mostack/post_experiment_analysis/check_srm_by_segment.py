@@ -5,8 +5,8 @@ from typing import Dict, List, Optional
 
 import pandas as pd
 
-from dsutils.post_experiment_analysis._helpers import _to_pandas_df
-from dsutils.post_experiment_analysis.check_srm import check_srm, SRMResult
+from mostack.post_experiment_analysis._helpers import _to_pandas_df
+from mostack.post_experiment_analysis.check_srm import check_srm, SRMResult
 
 
 @dataclass(frozen=True)

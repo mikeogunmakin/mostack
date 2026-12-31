@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
-from dsutils.funnel_analysis.funnel_analysis import FunnelResult, funnel_analysis
-from dsutils.funnel_analysis._helpers import _to_pandas_df
+from mostack.funnel_analysis.funnel_analysis import FunnelResult, funnel_analysis
+from mostack.funnel_analysis._helpers import _to_pandas_df
 
 
 @dataclass(frozen=True)

@@ -8,7 +8,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
 
-from dsutils.funnel_analysis._helpers import _to_pandas_df, _build_table_fig
+from mostack.funnel_analysis._helpers import _to_pandas_df, _build_table_fig
 
 
 def _compute_funnel(

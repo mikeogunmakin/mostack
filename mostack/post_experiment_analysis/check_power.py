@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from statsmodels.stats.power import tt_ind_solve_power, zt_ind_solve_power
 
-from dsutils.post_experiment_analysis._helpers import _to_pandas_df, _is_binary
+from mostack.post_experiment_analysis._helpers import _to_pandas_df, _is_binary
 
 
 @dataclass(frozen=True)
