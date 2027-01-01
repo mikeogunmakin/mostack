@@ -35,3 +35,29 @@ ml.problem_scoping().mental_model
 ```python
 ml.problem_framing().considerations["Input and output definition"]
 ```
+
+## Loading data
+`mostack.ingest` loads data the same way locally, in Colab and on Databricks.
+
+```python
+from mostack import ingest
+
+ingest.from_table("main.sales.transactions", where="amount > 100")
+ingest.from_parquet("/Volumes/main/raw_data/landing/events.parquet")
+ingest.from_csv("sales.csv", date_columns=["order_date"], date_format="%d/%m/%Y")
+ingest.from_sql("select * from orders", conn="sqlite:///shop.db")
+ingest.from_api("https://example.com/items", record_path="data.items")
+```
+
+Also available: `from_json`, `from_excel`, `from_delta` and `from_file`, which picks the
+reader from the file extension.
+
+`engine` is `"pandas"`, `"polars"` or `"spark"`. By default it is Spark on Databricks and
+Polars elsewhere.
+
+Databricks already includes Spark. To use Spark elsewhere, install the extra (Java is also
+needed):
+
+```bash
+pip install "mostack[spark] @ git+https://github.com/mikeogunmakin/mostack.git"
+```

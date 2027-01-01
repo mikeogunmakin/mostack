@@ -10,14 +10,24 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 dependencies = [
-    "pandas",
+    "pandas>=2",
     "numpy",
     "plotly",
     "scipy",
     "statsmodels",
+    "polars>=1",
+    "pyarrow",
+    "requests",
+    "sqlalchemy>=2",
+    "openpyxl",
+    "fastexcel",
+    "deltalake",
 ]
 
 [project.optional-dependencies]
+spark = [
+    "pyspark>=3.5",
+]
 dev = [
     "pytest",
     "pytest-cov",
