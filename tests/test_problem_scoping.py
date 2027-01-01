@@ -38,7 +38,7 @@ def test_mental_model_can_be_viewed_on_its_own():
 
     assert list(scoping.fundamental_questions) == list(scoping.considerations)
     for name, question in scoping.fundamental_questions.items():
-        assert f"| {name} | {question} |" in table
+        assert f"| **{name}** | {question} |" in table
     assert "Expected outcome" not in table
     assert table._repr_markdown_() == table
 

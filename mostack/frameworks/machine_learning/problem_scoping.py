@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from mostack.frameworks._helpers import ProblemScoping
+from mostack.frameworks._helpers import Framework
 
 _SUMMARY = (
     "Problem scoping establishes what needs to be solved, why it matters, whether it is "
@@ -143,7 +143,7 @@ _GUIDING_PRINCIPLES = (
 )
 
 
-def problem_scoping() -> ProblemScoping:
+def problem_scoping() -> Framework:
     """Return the considerations and questions for scoping a machine learning problem.
 
     Examples
@@ -153,8 +153,9 @@ def problem_scoping() -> ProblemScoping:
     >>> scoping.considerations["Data"]  # doctest: +SKIP
     >>> scoping.mental_model  # doctest: +SKIP
     """
-    return ProblemScoping(
+    return Framework(
         title="Machine learning problem scoping",
+        stage="problem scoping",
         summary=_SUMMARY,
         fundamental_questions=dict(_FUNDAMENTAL_QUESTIONS),
         considerations={name: list(questions) for name, questions in _CONSIDERATIONS.items()},
