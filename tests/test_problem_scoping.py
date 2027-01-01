@@ -19,8 +19,10 @@ def test_markdown_contains_all_content():
     scoping = ml.problem_scoping()
     text = str(scoping)
 
-    for name, questions in scoping.considerations.items():
-        assert f"## **{name}**" in text
+    assert scoping.summary in text
+    assert scoping.mental_model in text
+    for number, (name, questions) in enumerate(scoping.considerations.items(), start=1):
+        assert f"## **{number}. {name}**" in text
         for question in questions:
             assert f"- {question}" in text
     for outcome in scoping.expected_outcome:
@@ -28,6 +30,17 @@ def test_markdown_contains_all_content():
     for principle in scoping.guiding_principles:
         assert principle in text
     assert scoping._repr_markdown_() == text
+
+
+def test_mental_model_can_be_viewed_on_its_own():
+    scoping = ml.problem_scoping()
+    table = scoping.mental_model
+
+    assert list(scoping.fundamental_questions) == list(scoping.considerations)
+    for name, question in scoping.fundamental_questions.items():
+        assert f"| {name} | {question} |" in table
+    assert "Expected outcome" not in table
+    assert table._repr_markdown_() == table
 
 
 def test_each_call_returns_a_fresh_copy():

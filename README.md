@@ -21,3 +21,9 @@ To get the questions for one consideration:
 ```python
 ml.problem_scoping().considerations["Data"]
 ```
+
+To look at the mental model only (one fundamental question per consideration):
+
+```python
+ml.problem_scoping().mental_model
+```

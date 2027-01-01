@@ -2,6 +2,24 @@ from __future__ import annotations
 
 from mostack.frameworks._helpers import ProblemScoping
 
+_SUMMARY = (
+    "Problem scoping establishes what needs to be solved, why it matters, whether it is "
+    "worth solving, what the solution must support and the conditions under which it must "
+    "operate."
+)
+
+_FUNDAMENTAL_QUESTIONS = {
+    "Business objective": "What problem are we solving, why does it matter, and is ML justified?",
+    "Functional requirements": "What must the system do?",
+    "Success criteria": "How do we know the project has succeeded?",
+    "Data": "What data is available, and is it sufficient and trustworthy?",
+    "Scale": "How much must the system handle?",
+    "Constraints": "Within what limits must the solution be delivered and operated?",
+    "Performance": "How well, how quickly and how reliably must the system operate?",
+    "Stakeholders and workflow": "Who is involved, and how will the solution be used?",
+    "Project risks, privacy and ethics": "What could go wrong, and what safeguards are required?",
+}
+
 _CONSIDERATIONS = {
     "Business objective": (
         "What problem are we trying to solve?",
@@ -117,14 +135,11 @@ _GUIDING_PRINCIPLES = (
     "Not every question will be relevant to every project.",
     "Remain solution-agnostic wherever possible. Establish whether ML is justified rather "
     "than assuming it is the appropriate solution.",
+    "Distinguish between discovering requirements and making technical decisions. The "
+    "purpose of scoping is to establish the requirements that will guide subsequent "
+    "decisions.",
     "Document the agreed requirements, constraints and assumptions before proceeding to "
     "ML problem framing.",
-    "**Problem scoping establishes what needs to be solved, why it matters, whether it is "
-    "worth solving, what the solution must support and the conditions under which it must "
-    "operate.**",
-    "Target definition, ML task formulation, model evaluation metrics, feature engineering, "
-    "model selection, system architecture and implementation decisions belong to subsequent "
-    "stages.",
 )
 
 
@@ -136,9 +151,12 @@ def problem_scoping() -> ProblemScoping:
     >>> scoping = problem_scoping()
     >>> print(scoping)  # doctest: +SKIP
     >>> scoping.considerations["Data"]  # doctest: +SKIP
+    >>> scoping.mental_model  # doctest: +SKIP
     """
     return ProblemScoping(
         title="Machine learning problem scoping",
+        summary=_SUMMARY,
+        fundamental_questions=dict(_FUNDAMENTAL_QUESTIONS),
         considerations={name: list(questions) for name, questions in _CONSIDERATIONS.items()},
         expected_outcome=list(_EXPECTED_OUTCOME),
         guiding_principles=list(_GUIDING_PRINCIPLES),
