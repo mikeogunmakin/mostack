@@ -35,6 +35,7 @@ def spark(monkeypatch):
 
 
 def rows(df) -> list[dict]:
+    df = df.native
     return df.to_dict("records") if isinstance(df, pd.DataFrame) else df.to_dicts()
 
 
@@ -112,8 +113,9 @@ def test_from_csv_arguments(csv_path, engine):
 def test_from_csv_null_values(csv_path, engine):
     df = ingest.from_csv(csv_path, engine=engine, sep=";", null_values="n/a")
 
-    assert df["amount"].sum() == 17.5
-    assert df["amount"].isna().sum() == 1 if engine == "pandas" else df["amount"].null_count() == 1
+    assert df.native["amount"].sum() == 17.5
+    amount = df.native["amount"]
+    assert (amount.isna().sum() if engine == "pandas" else amount.null_count()) == 1
 
 
 @pytest.mark.parametrize("engine", LOCAL_ENGINES)
@@ -133,7 +135,7 @@ def test_from_parquet(tmp_path, engine):
 
     df = ingest.from_parquet(path, engine=engine, columns=["day"], date_columns=["day"], limit=1)
 
-    assert isinstance(df, pd.DataFrame if engine == "pandas" else pl.DataFrame)
+    assert isinstance(df.native, pd.DataFrame if engine == "pandas" else pl.DataFrame)
     assert rows(df) == [{"day": dt.datetime(2026, 1, 1)}]
 
 
@@ -181,7 +183,7 @@ def test_from_delta_versions(tmp_path, engine):
     pl.DataFrame({"id": [1]}).write_delta(path)
     pl.DataFrame({"id": [2]}).write_delta(path, mode="append")
 
-    assert len(ingest.from_delta(path, engine=engine)) == 2
+    assert ingest.from_delta(path, engine=engine).shape == (2, 1)
     assert rows(ingest.from_delta(path, engine=engine, version=0)) == [{"id": 1}]
 
 
@@ -205,7 +207,8 @@ def test_spark_receives_path_unchanged(databricks, spark, path):
 
     reader = spark.read.options.return_value
     reader.parquet.assert_called_once_with(path)
-    assert result is reader.parquet.return_value
+    assert result.native is reader.parquet.return_value
+    assert result.source == path
 
 
 def test_dbfs_is_translated_for_local_readers(databricks, monkeypatch):
@@ -239,7 +242,8 @@ def test_from_table_on_databricks(databricks, spark):
     table.filter.return_value.select.assert_called_once_with("id")
     selected = table.filter.return_value.select.return_value
     selected.limit.assert_called_once_with(5)
-    assert result is selected.limit.return_value
+    assert result.native is selected.limit.return_value
+    assert result.source == "main.sales.t"
 
 
 def test_from_table_to_polars_uses_arrow(databricks, spark):
@@ -260,7 +264,7 @@ def test_from_table_to_polars_without_arrow(databricks, spark):
 
 
 def test_from_sql_on_databricks(databricks, spark):
-    assert ingest.from_sql("select 1") is spark.sql.return_value
+    assert ingest.from_sql("select 1").native is spark.sql.return_value
     spark.sql.assert_called_once_with("select 1")
 
     ingest.from_sql("select :n", params={"n": 2})

@@ -22,9 +22,11 @@ def require(module: str, package: str | None = None):
         ) from error
 
 
-def _wrap(df):
-    """Single exit point of every loader. Will become ``mostack.frame.wrap(df)``."""
-    return df
+def _wrap(df, engine: str, source: str):
+    """Single exit point of every loader."""
+    from mostack.dataframe import DataFrame  # imported here to avoid a cycle
+
+    return DataFrame(df, engine, source)
 
 
 def from_pandas(df, engine: str):

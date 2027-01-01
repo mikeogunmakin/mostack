@@ -22,6 +22,7 @@ dependencies = [
     "openpyxl",
     "fastexcel",
     "deltalake",
+    "matplotlib",
 ]
 
 [project.optional-dependencies]

@@ -38,4 +38,5 @@ def from_table(
         sdf = sdf.select(*columns)
     if limit is not None:
         sdf = sdf.limit(limit)
-    return _wrap(parse_dates(from_spark(sdf, engine), date_columns, None, engine))
+    df = parse_dates(from_spark(sdf, engine), date_columns, None, engine)
+    return _wrap(df, engine, table_name)

@@ -39,7 +39,7 @@ def _read_engine(path: str, engine: str, kwargs: dict) -> str:
     return engine
 
 
-def _finish(df, read_engine, engine, columns, limit, date_columns, date_format=None):
+def _finish(df, path, read_engine, engine, columns, limit, date_columns, date_format=None):
     """Select columns, apply the row limit, convert, parse dates and wrap."""
     if read_engine == "spark":
         if columns:
@@ -52,7 +52,7 @@ def _finish(df, read_engine, engine, columns, limit, date_columns, date_format=N
             df = df[columns] if read_engine == "pandas" else df.select(columns)
         if limit is not None:
             df = df.head(limit)
-    return _wrap(parse_dates(df, date_columns, date_format, engine))
+    return _wrap(parse_dates(df, date_columns, date_format, engine), engine, path)
 
 
 def _number_columns(df, engine: str):
@@ -126,7 +126,7 @@ def from_csv(
 
     if not header:
         df = _number_columns(df, read_engine)
-    return _finish(df, read_engine, engine, columns, limit, date_columns, date_format)
+    return _finish(df, path, read_engine, engine, columns, limit, date_columns, date_format)
 
 
 def from_parquet(
@@ -155,7 +155,7 @@ def from_parquet(
         options = {"columns": columns, "n_rows": limit}
         df = require("polars").read_parquet(_local_path(path), **(options | kwargs))
 
-    return _finish(df, read_engine, engine, columns, limit, date_columns)
+    return _finish(df, path, read_engine, engine, columns, limit, date_columns)
 
 
 def from_json(
@@ -189,7 +189,7 @@ def from_json(
         reader = pl.read_ndjson if lines else pl.read_json
         df = reader(_local_path(path), **kwargs)
 
-    return _finish(df, read_engine, engine, columns, limit, date_columns, date_format)
+    return _finish(df, path, read_engine, engine, columns, limit, date_columns, date_format)
 
 
 def from_excel(
@@ -237,10 +237,9 @@ def from_excel(
             df = df[columns]
         if limit is not None:
             df = df.head(limit)
-        return _wrap(
-            parse_dates(from_pandas(df, "spark"), date_columns, date_format, engine)
-        )
-    return _finish(df, read_engine, engine, columns, limit, date_columns, date_format)
+        spark_df = from_pandas(df, "spark")
+        return _wrap(parse_dates(spark_df, date_columns, date_format, engine), engine, path)
+    return _finish(df, path, read_engine, engine, columns, limit, date_columns, date_format)
 
 
 def from_delta(
@@ -275,9 +274,9 @@ def from_delta(
         require("deltalake")
         df = pl.read_delta(_local_path(path), version=version, columns=columns, **kwargs)
         if read_engine == "pandas":
-            df = df.to_pandas()
+            df = df.to_pandas(date_as_object=True)
 
-    return _finish(df, read_engine, engine, columns, limit, date_columns)
+    return _finish(df, path, read_engine, engine, columns, limit, date_columns)
 
 
 _READERS = {

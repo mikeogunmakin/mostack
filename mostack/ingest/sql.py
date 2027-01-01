@@ -52,4 +52,4 @@ def from_sql(
             database.dispose()
         df = from_pandas(result, engine)
 
-    return _wrap(parse_dates(df, date_columns, None, engine))
+    return _wrap(parse_dates(df, date_columns, None, engine), engine, query)

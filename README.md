@@ -37,6 +37,7 @@ ml.problem_framing().considerations["Input and output definition"]
 ```
 
 ## Loading data
+Every loader returns a `mostack` DataFrame (see below).
 `mostack.ingest` loads data the same way locally, in Colab and on Databricks.
 
 ```python
@@ -61,3 +62,26 @@ needed):
 ```bash
 pip install "mostack[spark] @ git+https://github.com/mikeogunmakin/mostack.git"
 ```
+
+## Wrangling and EDA
+The same methods work on pandas, Polars and PySpark. Your data is never changed in place.
+
+```python
+from mostack import dataframe, eda, ingest, wrangle
+
+df = ingest.from_csv("sales.csv")
+clean = df.clean_columns().filter("amount > 0 AND status = 'paid'")
+clean = wrangle.drop_duplicates(clean, on="id", order_by="updated_at", keep="last")
+eda.inspect(clean)
+
+raw = clean.native                               # the pandas, Polars or PySpark object
+again = dataframe.wrap(raw, source=clean.source)
+```
+
+`ingest` records where the data came from in `.source`, and `.history` lists the steps taken.
+Pass `.native` to libraries and to the funnel and experiment functions.
+
+- Methods and `wrangle`: `clean_columns`, `rename`, `cast`, `fill_missing`, `drop_missing`,
+  `drop_duplicates`, `select`, `drop`, `filter`, `add_column`, `join`, `group_agg`, `sort`.
+- `eda`: `inspect`, `missing`, `duplicates`, `summarize`, `correlations`,
+  `plots.plot_distributions`.

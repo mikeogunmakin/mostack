@@ -60,4 +60,5 @@ def from_api(
     engine = resolve_engine(engine)
     records = _extract(_fetch_json(url, params, headers, timeout, retries), record_path)
     df = from_pandas(require("pandas").json_normalize(records), engine)
-    return _wrap(parse_dates(df, date_columns, date_format, engine))
+    # the query string is left out of the source, as it can hold tokens
+    return _wrap(parse_dates(df, date_columns, date_format, engine), engine, url.split("?")[0])
