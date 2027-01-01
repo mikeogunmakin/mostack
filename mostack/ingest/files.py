@@ -181,8 +181,8 @@ def from_json(
     if read_engine == "spark":
         df = get_spark().read.options(**({"multiLine": not lines} | kwargs)).json(path)
     elif read_engine == "pandas":
-        # dates are parsed only when asked for, as on the other engines
-        options = {"lines": lines, "convert_dates": False}
+        # dtype=False: dates are parsed only when asked for, as on the other engines
+        options = {"lines": lines, "dtype": False}
         df = require("pandas").read_json(_local_path(path), **(options | kwargs))
     else:
         pl = require("polars")
@@ -269,14 +269,13 @@ def from_delta(
         if version is not None:
             options["versionAsOf"] = version
         df = get_spark().read.format("delta").options(**options).load(path)
-    elif read_engine == "pandas":
-        deltalake = require("deltalake")
-        table = deltalake.DeltaTable(_local_path(path), version=version, **kwargs)
-        df = table.to_pandas(columns=columns)
     else:
+        # pandas goes through Polars too: deltalake's own pandas reader is deprecated
         pl = require("polars")
         require("deltalake")
         df = pl.read_delta(_local_path(path), version=version, columns=columns, **kwargs)
+        if read_engine == "pandas":
+            df = df.to_pandas()
 
     return _finish(df, read_engine, engine, columns, limit, date_columns)
 

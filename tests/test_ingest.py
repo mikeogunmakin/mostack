@@ -153,6 +153,14 @@ def test_from_json(tmp_path, engine, lines):
 
 
 @pytest.mark.parametrize("engine", LOCAL_ENGINES)
+def test_from_json_leaves_dates_alone_unless_asked(tmp_path, engine):
+    path = tmp_path / "users.json"
+    path.write_text(json.dumps([{"created_at": "2026-03-04"}]))
+
+    assert rows(ingest.from_json(str(path), engine=engine)) == [{"created_at": "2026-03-04"}]
+
+
+@pytest.mark.parametrize("engine", LOCAL_ENGINES)
 def test_from_excel(tmp_path, engine):
     path = str(tmp_path / "budget.xlsx")
     with pd.ExcelWriter(path) as writer:
