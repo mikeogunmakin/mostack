@@ -4,51 +4,115 @@ from mostack.frameworks._helpers import ProblemScoping
 
 _CONSIDERATIONS = {
     "Business objective": (
-        "What decision or action will this work change?",
-        "What is it worth if it succeeds, and how would you estimate that?",
+        "What problem are we trying to solve?",
+        "What decision or action will solving it change?",
+        "What is it worth if it succeeds, and how would we estimate that?",
         "Why does it need solving now?",
         "How is the problem handled today?",
+        "What previous attempts have been made to solve the problem, and what were their "
+        "outcomes?",
+        "Is ML necessary, or would a simpler solution suffice?",
     ),
-    "Problem framing": (
-        "Is ML needed, or would a rule or simple analysis be enough?",
-        "What exactly is being predicted or generated?",
-        "What type of task is it (classification, regression, ranking, forecasting, etc.)?",
-        "What is the unit of prediction (user, order, session, etc.)?",
-        "When is the prediction made, and what is known at that moment?",
+    "Functional requirements": (
+        "What functionality must the system support?",
+        "What are the primary use cases?",
+        "How will users interact with the system?",
+        "What user feedback can the system capture?",
+        "Which requirements are essential versus desirable?",
+        "What is in scope and out of scope?",
     ),
-    "Success metrics": (
-        "Which business metric should move, and by how much?",
-        "Which model metric best reflects that business metric?",
-        "What is the baseline to beat?",
-        "What is the minimum performance needed to ship?",
+    "Success criteria": (
+        "Which business metrics should improve, and by how much?",
+        "How are these metrics defined and calculated?",
+        "What is the current baseline?",
+        "Within what timeframe should the target improvement be achieved?",
+        "What is the minimum improvement needed to justify deployment?",
+        "Which metrics must not deteriorate?",
+        "How will business success be validated?",
     ),
     "Data": (
-        "What data exists, who owns it and how do you get access?",
-        "Are labels available, and how reliable are they?",
-        "How complete and accurate is the data?",
-        "Could any feature leak information from after the prediction time?",
-        "Does the data represent the population the model will serve, and may it be used?",
+        "What data sources are available, who owns them and how do we get access?",
+        "How much historical data is available?",
+        "How frequently is new data available?",
+        "Are labels or feedback available, and how reliable are they?",
+        "How complete, accurate and representative is the data?",
+        "Are we permitted to use the data for this purpose?",
+    ),
+    "Scale": (
+        "How many users must the system support?",
+        "How many items or entities must the system handle?",
+        "What is the expected request volume?",
+        "What are the average and peak workloads?",
+        "How quickly are these volumes expected to grow?",
     ),
     "Constraints": (
-        "How fast must predictions be: batch or real time?",
-        "What is the budget for building and running the solution?",
-        "Do predictions need to be explainable, and to whom?",
-        "Which legal, regulatory or privacy rules apply?",
-        "When is it needed?",
+        "What computing resources are available?",
+        "Are there restrictions on where the system must operate: cloud, on-premises or "
+        "on-device?",
+        "What is the budget for building and running the system?",
+        "Does the system need to be explainable, and to whom?",
+        "Which legal and regulatory requirements apply?",
+        "When must the project be delivered, and is the deadline fixed or flexible?",
+        "What are the target dates for key project milestones, such as MVP, experimentation "
+        "and full rollout?",
     ),
-    "Stakeholders and deployment": (
+    "Performance": (
+        "How fast must predictions be?",
+        "Are real-time predictions required?",
+        "What are the throughput requirements?",
+        "What are the availability and reliability requirements?",
+        "How fresh must predictions be?",
+        "How quickly must the system adapt to changes?",
+        "What trade-offs between accuracy, latency and cost are acceptable?",
+    ),
+    "Stakeholders and workflow": (
         "Who owns the problem, and who signs off the solution?",
-        "Who or what will use the output, and in which system or process?",
-        "How will performance and data drift be monitored?",
-        "Who maintains the model, and how often should it be retrained?",
+        "Who are the key stakeholders, and what are their roles and responsibilities?",
+        "Who or what will use the system's output?",
+        "How will the output be used to make decisions or take actions?",
+        "Where does the system fit into the existing workflow?",
+        "What existing systems must it integrate with?",
+        "Who will be responsible for operating and maintaining it?",
     ),
-    "Risks and ethics": (
-        "What does a wrong prediction cost, and are false positives or false negatives worse?",
-        "Could the model treat some groups unfairly?",
-        "Could its predictions influence the data it is later trained on?",
-        "What is the fallback if the model fails or is switched off?",
+    "Project risks, privacy and ethics": (
+        "What are the main risks to project feasibility and delivery?",
+        "Are there any critical dependencies, assumptions or uncertainties that could "
+        "prevent success?",
+        "What are the consequences of incorrect predictions?",
+        "Are certain types of errors more costly than others?",
+        "What privacy and data protection requirements apply?",
+        "Could the system treat some groups unfairly?",
+        "Could its outputs influence future behaviour or training data?",
+        "Could the system be misused or manipulated?",
+        "Is human oversight required?",
+        "What should happen if the system fails or becomes unavailable?",
     ),
 }
+
+_EXPECTED_OUTCOME = (
+    "The business problem, its value and justification.",
+    "The scope and functional requirements.",
+    "The measurable success criteria.",
+    "The available data and initial feasibility.",
+    "The expected scale and workload.",
+    "The constraints and performance requirements.",
+    "The delivery deadline and project milestones.",
+    "The stakeholders, responsibilities and operational workflow.",
+    "The risks, dependencies and ethical considerations.",
+    "Any outstanding assumptions and unresolved questions.",
+)
+
+_GUIDING_PRINCIPLES = (
+    "Use this framework as a flexible checklist rather than a mandatory questionnaire. "
+    "Not every question will be relevant to every project.",
+    "Document the agreed requirements, constraints and assumptions before proceeding to "
+    "ML problem framing.",
+    "**Problem scoping establishes what needs to be solved, why it matters, what the "
+    "solution must support and the conditions under which it must operate.** Target "
+    "definition, ML task formulation, model evaluation metrics, feature engineering, "
+    "model selection, system architecture and implementation decisions belong to "
+    "subsequent stages.",
+)
 
 
 def problem_scoping() -> ProblemScoping:
@@ -63,4 +127,6 @@ def problem_scoping() -> ProblemScoping:
     return ProblemScoping(
         title="Machine learning problem scoping",
         considerations={name: list(questions) for name, questions in _CONSIDERATIONS.items()},
+        expected_outcome=list(_EXPECTED_OUTCOME),
+        guiding_principles=list(_GUIDING_PRINCIPLES),
     )

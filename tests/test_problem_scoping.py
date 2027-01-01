@@ -1,22 +1,32 @@
 from mostack.frameworks import machine_learning as ml
 
 
-def test_every_consideration_has_three_to_five_questions():
-    scoping = ml.problem_scoping()
+def test_considerations_are_in_order():
+    assert list(ml.problem_scoping().considerations) == [
+        "Business objective",
+        "Functional requirements",
+        "Success criteria",
+        "Data",
+        "Scale",
+        "Constraints",
+        "Performance",
+        "Stakeholders and workflow",
+        "Project risks, privacy and ethics",
+    ]
 
-    assert len(scoping.considerations) == 7
-    for questions in scoping.considerations.values():
-        assert 3 <= len(questions) <= 5
 
-
-def test_markdown_contains_every_consideration_and_question():
+def test_markdown_contains_all_content():
     scoping = ml.problem_scoping()
     text = str(scoping)
 
     for name, questions in scoping.considerations.items():
-        assert f"## {name}" in text
+        assert f"## **{name}**" in text
         for question in questions:
             assert f"- {question}" in text
+    for outcome in scoping.expected_outcome:
+        assert f"- {outcome}" in text
+    for principle in scoping.guiding_principles:
+        assert principle in text
     assert scoping._repr_markdown_() == text
 
 
