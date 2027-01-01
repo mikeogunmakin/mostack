@@ -11,11 +11,16 @@ _CONSIDERATIONS = {
         "How is the problem handled today?",
         "What previous attempts have been made to solve the problem, and what were their "
         "outcomes?",
+        "Has the existing non-ML solution been sufficiently optimized?",
         "Is ML necessary, or would a simpler solution suffice?",
+        "Is the expected improvement from ML sufficient to justify its additional "
+        "development, operational and maintenance costs?",
     ),
     "Functional requirements": (
         "What functionality must the system support?",
         "What are the primary use cases?",
+        "What would the ideal product or user experience look like, independently of the "
+        "underlying technical solution?",
         "How will users interact with the system?",
         "What user feedback can the system capture?",
         "Which requirements are essential versus desirable?",
@@ -32,6 +37,8 @@ _CONSIDERATIONS = {
     ),
     "Data": (
         "What data sources are available, who owns them and how do we get access?",
+        "Are the data sources trustworthy, and are their collection processes consistent "
+        "and reliable?",
         "How much historical data is available?",
         "How frequently is new data available?",
         "Are labels or feedback available, and how reliable are they?",
@@ -50,6 +57,8 @@ _CONSIDERATIONS = {
         "Are there restrictions on where the system must operate: cloud, on-premises or "
         "on-device?",
         "What is the budget for building and running the system?",
+        "Does the organization have the expertise and resources to build, deploy and "
+        "maintain an ML solution?",
         "Does the system need to be explainable, and to whom?",
         "Which legal and regulatory requirements apply?",
         "When must the project be delivered, and is the deadline fixed or flexible?",
@@ -90,12 +99,13 @@ _CONSIDERATIONS = {
 }
 
 _EXPECTED_OUTCOME = (
-    "The business problem, its value and justification.",
-    "The scope and functional requirements.",
+    "The business problem, its value and justification for using ML.",
+    "The desired product outcome, scope and functional requirements.",
     "The measurable success criteria.",
-    "The available data and initial feasibility.",
+    "The available data, its reliability and initial feasibility.",
     "The expected scale and workload.",
     "The constraints and performance requirements.",
+    "The organizational capabilities and available resources.",
     "The delivery deadline and project milestones.",
     "The stakeholders, responsibilities and operational workflow.",
     "The risks, dependencies and ethical considerations.",
@@ -105,13 +115,16 @@ _EXPECTED_OUTCOME = (
 _GUIDING_PRINCIPLES = (
     "Use this framework as a flexible checklist rather than a mandatory questionnaire. "
     "Not every question will be relevant to every project.",
+    "Remain solution-agnostic wherever possible. Establish whether ML is justified rather "
+    "than assuming it is the appropriate solution.",
     "Document the agreed requirements, constraints and assumptions before proceeding to "
     "ML problem framing.",
-    "**Problem scoping establishes what needs to be solved, why it matters, what the "
-    "solution must support and the conditions under which it must operate.** Target "
-    "definition, ML task formulation, model evaluation metrics, feature engineering, "
-    "model selection, system architecture and implementation decisions belong to "
-    "subsequent stages.",
+    "**Problem scoping establishes what needs to be solved, why it matters, whether it is "
+    "worth solving, what the solution must support and the conditions under which it must "
+    "operate.**",
+    "Target definition, ML task formulation, model evaluation metrics, feature engineering, "
+    "model selection, system architecture and implementation decisions belong to subsequent "
+    "stages.",
 )
 
 
