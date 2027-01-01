@@ -14,6 +14,7 @@ from mostack.frameworks import machine_learning as ml
 
 ml.problem_scoping()
 ml.problem_framing()
+ml.data_preparation()
 ```
 
 In Jupyter this shows a formatted checklist. In a script, use `print(ml.problem_scoping())`.

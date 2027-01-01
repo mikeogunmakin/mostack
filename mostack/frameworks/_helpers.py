@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 def _bullets(items: list[str]) -> str:
@@ -19,8 +19,12 @@ class Framework:
     """Checklist for one stage: each consideration mapped to the questions to ask.
 
     ``summary`` says what the stage does, ``fundamental_questions`` maps each
-    consideration to the one question behind it, ``expected_outcome`` lists what should be agreed by the end of the stage, and
+    consideration to the one question behind it, ``expected_outcome`` lists what should be
+    agreed by the end of the stage, and
     ``guiding_principles`` holds one markdown paragraph per item.
+
+    ``headings`` overrides a consideration's heading, and ``subheadings`` maps a
+    consideration to {question: sub-heading shown above that question}.
     """
 
     title: str
@@ -30,6 +34,8 @@ class Framework:
     considerations: dict[str, list[str]]
     expected_outcome: list[str]
     guiding_principles: list[str]
+    headings: dict[str, str] = field(default_factory=dict)
+    subheadings: dict[str, dict[str, str]] = field(default_factory=dict)
 
     @property
     def mental_model(self) -> str:
@@ -44,7 +50,17 @@ class Framework:
     def __str__(self) -> str:
         blocks = [f"# **{self.title}**", self.summary, self.mental_model]
         for number, (name, questions) in enumerate(self.considerations.items(), start=1):
-            blocks.append(f"## **{number}. {name}**\n\n{_bullets(questions)}")
+            blocks.append(f"## **{number}. {self.headings.get(name, name)}**")
+            starts = self.subheadings.get(name, {})
+            group: list[str] = []
+            for question in questions:
+                if question in starts:
+                    if group:
+                        blocks.append(_bullets(group))
+                        group = []
+                    blocks.append(f"### **{starts[question]}**")
+                group.append(question)
+            blocks.append(_bullets(group))
         blocks.append(
             "## **Expected outcome**\n\n"
             f"By the end of {self.stage}, there should be an agreed and documented "
