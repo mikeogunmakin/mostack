@@ -48,8 +48,8 @@ _CONSIDERATIONS = {
         "Does the target accurately represent the desired business outcome?",
         "How should ambiguous, missing or unobservable outcomes be treated?",
         "What should the model return?",
-        "What form should the model output take: class, probability, score, ranking, "
-        "numerical estimate or generated content?",
+        "What form should the model output take: class, probability, vector of "
+        "probabilities, score, ranking, numerical estimate or generated content?",
         "What are the valid output values, dimensions, units and ranges?",
         "How will the output be interpreted and used?",
         "At what point in time is the prediction made?",
