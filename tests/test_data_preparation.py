@@ -1,5 +1,5 @@
-from mostack.frameworks import machine_learning as ml
-from mostack.frameworks.machine_learning.data_preparation import _SECTIONS
+from mostack.checklists import machine_learning as ml
+from mostack.checklists.machine_learning.data_preparation import _SECTIONS
 
 
 def test_markdown_contains_all_content_in_order():

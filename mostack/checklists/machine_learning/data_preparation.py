@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from mostack.frameworks._helpers import Framework
+from mostack.checklists._helpers import Checklist
 
 _SUMMARY = (
     "Data preparation involves understanding, validating, processing and transforming "
@@ -331,7 +331,7 @@ _GUIDING_PRINCIPLES = (
 )
 
 
-def data_preparation() -> Framework:
+def data_preparation() -> Checklist:
     """Return the considerations and questions for preparing data for machine learning.
 
     Examples
@@ -341,7 +341,7 @@ def data_preparation() -> Framework:
     >>> preparation.considerations["Feature engineering"]  # doctest: +SKIP
     >>> preparation.mental_model  # doctest: +SKIP
     """
-    return Framework(
+    return Checklist(
         title="Machine learning data preparation",
         stage="data preparation",
         summary=_SUMMARY,

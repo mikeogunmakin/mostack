@@ -6,11 +6,11 @@ personal utility package to accelerate analytical workflows
 pip install git+https://github.com/mikeogunmakin/mostack.git
 ```
 
-## Frameworks
+## Checklists
 Checklists for key steps in analytical and ML work.
 
 ```python
-from mostack.frameworks import machine_learning as ml
+from mostack.checklists import machine_learning as ml
 
 ml.problem_scoping()
 ml.problem_framing()

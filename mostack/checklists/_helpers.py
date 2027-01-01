@@ -15,7 +15,7 @@ class _Markdown(str):
 
 
 @dataclass
-class Framework:
+class Checklist:
     """Checklist for one stage: each consideration mapped to the questions to ask.
 
     ``summary`` says what the stage does, ``fundamental_questions`` maps each

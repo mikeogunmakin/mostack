@@ -1,4 +1,4 @@
-from mostack.frameworks import machine_learning as ml
+from mostack.checklists import machine_learning as ml
 
 
 def test_considerations_are_in_order():

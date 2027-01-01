@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from mostack.frameworks._helpers import Framework
+from mostack.checklists._helpers import Checklist
 
 _SUMMARY = (
     "Problem scoping establishes what needs to be solved, why it matters, whether it is "
@@ -143,7 +143,7 @@ _GUIDING_PRINCIPLES = (
 )
 
 
-def problem_scoping() -> Framework:
+def problem_scoping() -> Checklist:
     """Return the considerations and questions for scoping a machine learning problem.
 
     Examples
@@ -153,7 +153,7 @@ def problem_scoping() -> Framework:
     >>> scoping.considerations["Data"]  # doctest: +SKIP
     >>> scoping.mental_model  # doctest: +SKIP
     """
-    return Framework(
+    return Checklist(
         title="Machine learning problem scoping",
         stage="problem scoping",
         summary=_SUMMARY,

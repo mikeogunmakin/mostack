@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 
-from mostack.frameworks._helpers import Framework
+from mostack.checklists._helpers import Checklist
 
 _SUMMARY = (
     "Problem framing translates the business problem and requirements established during "
@@ -131,7 +131,7 @@ _GUIDING_PRINCIPLES = (
 )
 
 
-def problem_framing() -> Framework:
+def problem_framing() -> Checklist:
     """Return the considerations and questions for framing a machine learning problem.
 
     Examples
@@ -141,7 +141,7 @@ def problem_framing() -> Framework:
     >>> framing.considerations["ML category"]  # doctest: +SKIP
     >>> framing.mental_model  # doctest: +SKIP
     """
-    return Framework(
+    return Checklist(
         title="Machine learning problem framing",
         stage="problem framing",
         summary=_SUMMARY,
